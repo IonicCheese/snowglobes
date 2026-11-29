@@ -218,7 +218,14 @@ core.register_on_joinplayer(function(p)
         -- globe 3
         --
         init.g3_radio = stage.spawn_entity(v3(-47.2, -3.2, -4.2), v3(-pi/2, pi/3+pi, 0), "sg_nodes:radio")
+        init.g3_radio:get_luaentity().win = {0,8,7,3,2,2}
 
+        init.g3_code  = stage.spawn_entity(v3(-43.5, -4.48, -10.5), v3(pi/2, pi/4-pi/2, 0), "sg_nodes:item")
+        init.g3_code:set_properties({
+            visual = "upright_sprite",
+            textures = {"code4.png"},
+            visual_size = v3(2,2,2)
+        })
 
         -- finalize
         squeak.init(p)

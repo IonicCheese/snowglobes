@@ -278,15 +278,21 @@ squeak.register_link("g2_code2", {
 
 squeak.register_link("g2_snowman", {
     pos   = v3(-16.7,-3,1),
-    links = T{"g2_gate", "g2_start", "g2_tree1"},
+    links = T{"g2_i_gate", "g2_start", "g2_tree1"},
+})
+
+squeak.register_link("g2_i_gate", {
+    pos   = v3(-20,-3,5),
+    links = R{g2_gate = "g2_snowman"},
+    intermediate = true,
     func = function()
         init.g2_lock:get_luaentity():release()
     end,
 })
 
 squeak.register_link("g2_gate", {
-    pos   = v3(-21,-3,5.5),
-    links = T{"g2_snowman"}, -- connects with g2_i_grill
+    pos   = v3(-21,-3,5),
+    links = T{"g2_i_gate"}, -- connects with g2_i_grill
     func = function()
         init.g2_lock:get_luaentity():capture()
     end,
@@ -363,16 +369,33 @@ squeak.register_link("g3_pond", {
 
 squeak.register_link("g3_end", {
     pos   = v3(-46,-3,-6),
-    links = T{"g3_radio", "g3_pond"},
+    links = T{"g3_radio", "g3_pond", "g3_lantern"},
     func  = function()
         init.g3_radio:get_luaentity():release()
     end
 })
 
 squeak.register_link("g3_radio", {
-    pos   = v3(-46.5,-3.2,-4.5),
+    pos   = v3(-46.8,-3.2,-4.5),
     links = T{"g3_end"},
     func  = function()
         init.g3_radio:get_luaentity():capture()
     end
 })
+
+squeak.register_link("g3_lantern", {
+    pos = v3(-47, -4, -6),
+    icon = "lantern.png",
+    func = lantern_handler("g3", function()
+        init.lantern = stage.spawn_entity(v3(-47, -4, -6), v3(0, pi/6, 0), "sg_nodes:lantern")
+        
+        core.set_node(v3(-47, -4, -6), {name="sg_nodes:light"})
+
+        return true
+    end, function()
+        core.set_node(v3(-47, -4, -6), {name="air"})
+
+        return true
+    end)
+})
+
