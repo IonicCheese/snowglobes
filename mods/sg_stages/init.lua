@@ -84,7 +84,16 @@ local function door_func(l1, l2, lock)
     end
 end
 
-
+local function credit_text(pos, rot, id)
+    core.after(id/2, function()
+        stage.spawn_entity(pos, rot, "sg_nodes:item"):set_properties({
+            visual      = "upright_sprite",
+            textures    = {"credit_"..id..".png"},
+            visual_size = v3(2,2,2),
+            glow        = 15
+        })
+    end)
+end
 
 local function B(f, ...) -- bind
     local a = {...}
@@ -97,14 +106,14 @@ end
 -- NOTE: look in paths.lua for lantern handling
 
 core.register_on_joinplayer(function(p)
-    core.place_schematic(v3(-53, -5, -20), modpath .. "/schematics/map.mts", nil, nil, true)
     p:set_inventory_formspec(table.concat{
         "size[12,5]",
         "label[0.5,0.5;Hello! Welcome to a small and pretty rushed game!]",
         "label[0.5,1;This release is my submission to the 2026 Luanti Game Jam.]",
         "label[0.5,1.5;(uhh if something malfunctions please tell me about it :D)]",
-        "label[0.5,2.5;TUTORIAL: You will see arrows/icons which will turn yellow when you look at them.\npress aux1 or left click/punch them to interact with them!]",
-        "label[0.5,3.5;WARNING: Your progress is NOT saved at the moment"
+        "label[0.5,2;oh also the game doesn't have sounds at the moment]",
+        "label[0.5,3.5;TUTORIAL: You will see arrows/icons which will turn yellow when you look at them.\npress aux1 or left click/punch them to interact with them!]",
+        "label[0.5,4.5;WARNING: Your progress is NOT saved at the moment"
 
     })
 
@@ -117,6 +126,7 @@ core.register_on_joinplayer(function(p)
     })
 
     core.after(0.2, function()
+        core.place_schematic(v3(-53, -5, -20), modpath .. "/schematics/map.mts", nil, nil, true)
         core.clear_objects()
 
         --
@@ -165,6 +175,12 @@ core.register_on_joinplayer(function(p)
         --
         -- globe 2
         --
+        init.g2_door = door(v3(-13, -4, 1),
+                            3,
+                            false,
+                            false,
+                            door_func("g2_i_start", "g2_start"))
+
         init.g2_lock = stage.spawn_entity(v3(-21, -3, 4.6),
                                           v3(math.rad(-20), 0, 0),
                                           "sg_nodes:lock")
@@ -218,7 +234,16 @@ core.register_on_joinplayer(function(p)
         -- globe 3
         --
         init.g3_radio = stage.spawn_entity(v3(-47.2, -3.2, -4.2), v3(-pi/2, pi/3+pi, 0), "sg_nodes:radio")
-        init.g3_radio:get_luaentity().win = {0,8,7,3,2,2}
+        init.g3_radio:get_luaentity().win = {0,8,7,0,2,2}
+        init.g3_radio:get_luaentity().on_solve = function()
+            credit_text(v3(-40, -3, -11), v3(0,0,0), 1)
+            credit_text(v3(-33, -2, -5),  v3(0,pi/2,0), 2)
+            credit_text(v3(-23, -3, -4),  v3(0,pi/2,0), 3)
+            credit_text(v3(-17, -3,  1),  v3(0,0,0),    4)
+            credit_text(v3(-11, -2, -1),  v3(0,pi/4,0), 5)
+            credit_text(v3(-2,  -3, -1),  v3(0,pi/2,0), 6)
+            credit_text(v3( 7,  -3, -2),  v3(0,0,0), 7)
+        end
 
         init.g3_code  = stage.spawn_entity(v3(-43.5, -4.48, -10.5), v3(pi/2, pi/4-pi/2, 0), "sg_nodes:item")
         init.g3_code:set_properties({

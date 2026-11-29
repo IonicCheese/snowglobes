@@ -226,18 +226,17 @@ squeak.register_link("g2_house", {
 
 squeak.register_link("g2_num4", {
     pos   = v3(-12, -3, -2),
-    links = T{"g2_house"},
+    links = T{"g2_house", "g2_i_start"},
 })
 
 squeak.register_link("g2_i_start", {
     pos   = v3(-12, -3, 1),
-    links = R{g2_house = "g2_start"},
-    intermediate = true
+    links = T{"g2_house", "g2_num4"},
 })
 
 squeak.register_link("g2_start", {
     pos   = v3(-15, -3, 1),
-    links = T{"g2_i_start", "g2_tree1", "g2_snowman", "g2_map"}
+    links = T{"g2_tree1", "g2_snowman", "g2_map"}
 })
 
 squeak.register_link("g2_map", {
