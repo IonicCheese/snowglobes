@@ -236,13 +236,13 @@ core.register_on_joinplayer(function(p)
         init.g3_radio = stage.spawn_entity(v3(-47.2, -3.2, -4.2), v3(-pi/2, pi/3+pi, 0), "sg_nodes:radio")
         init.g3_radio:get_luaentity().win = {0,8,7,0,2,2}
         init.g3_radio:get_luaentity().on_solve = function()
-            credit_text(v3(-40, -3, -11), v3(0,0,0), 1)
-            credit_text(v3(-33, -2, -5),  v3(0,pi/2,0), 2)
-            credit_text(v3(-23, -3, -4),  v3(0,pi/2,0), 3)
-            credit_text(v3(-17, -3,  1),  v3(0,0,0),    4)
-            credit_text(v3(-11, -2, -1),  v3(0,pi/4,0), 5)
-            credit_text(v3(-2,  -3, -1),  v3(0,pi/2,0), 6)
-            credit_text(v3( 7,  -3, -2),  v3(0,0,0), 7)
+            credit_text(v3(-40, -3,   -11),  v3(0,0,0),        1)
+            credit_text(v3(-33, -2.5, -5),   v3(0,pi/2,0),     2)
+            credit_text(v3(-23, -2.5, -5),   v3(-pi/4,pi/2,0), 3)
+            credit_text(v3(-17, -4,    2),   v3(0,0,0),        4)
+            credit_text(v3(-11, -2,   -1),   v3(0,pi/4,0),     5)
+            credit_text(v3(-2,  -3,   -1),   v3(0,pi/2,0),     6)
+            credit_text(v3( 7,  -3,   -2),   v3(0,0,0),        7)
         end
 
         init.g3_code  = stage.spawn_entity(v3(-43.5, -4.48, -10.5), v3(pi/2, pi/4-pi/2, 0), "sg_nodes:item")
@@ -251,6 +251,12 @@ core.register_on_joinplayer(function(p)
             textures = {"code4.png"},
             visual_size = v3(2,2,2)
         })
+
+        init.g3_door = door(v3(-35, -4, -5),
+                            3,
+                            false,
+                            false,
+                            door_func("g3_i_start", "g3_start"))
 
         -- finalize
         squeak.init(p)

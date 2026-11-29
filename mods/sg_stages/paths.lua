@@ -347,8 +347,7 @@ squeak.register_link("g3_house2", {
 
 squeak.register_link("g3_i_start", {
     pos   = v3(-34,-3,-5),
-    links = R{g3_house2 = "g3_start"},
-    intermediate = true
+    links = T{"g3_house2", "g3_start"},
 })
 
 squeak.register_link("g3_start", {
