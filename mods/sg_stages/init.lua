@@ -108,6 +108,14 @@ core.register_on_joinplayer(function(p)
 
     })
 
+    p:hud_set_hotbar_image("white.png^[multiply:#1c1c1c^[opacity:75")
+    p:hud_set_hotbar_selected_image("hotbar_selected.png")
+    p:hud_set_hotbar_itemcount(4)
+
+    p:set_properties({
+        zoom_fov = 45
+    })
+
     core.after(0.2, function()
         core.clear_objects()
 

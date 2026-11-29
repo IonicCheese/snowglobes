@@ -91,7 +91,7 @@ function ui.interactive(func)
     end
 end
 
-function ui.perspective(func)
+function ui.perspective(func, size_var)
     return function(e, p, ...)
         local camera_pos = p:get_pos()
         camera_pos.y = camera_pos.y + p:get_properties().eye_height
@@ -99,7 +99,7 @@ function ui.perspective(func)
         local ele  = p:hud_get(e.id)
         local diff = ele.world_pos - camera_pos
 
-        p:hud_change(e.id, "scale", e.def.scale / diff:length())
+        p:hud_change(e.id, size_var or "scale", e.def.scale / diff:length())
 
         func(e, p, ...)
     end

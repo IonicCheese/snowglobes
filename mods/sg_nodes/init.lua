@@ -568,6 +568,8 @@ core.register_entity("sg_nodes:door", {
         mesh     = "door.glb",
         textures = {C"#6b512a"},
 
+        infotext = "Door",
+
         selectionbox = {-0.5,-0.5,-0.5,0.5,1.5,-0.4},
         collisionbox = {}
     },
