@@ -1,6 +1,6 @@
 # Snowglobes!
 
-this is a point-n-click game about snowglobes
+this is a point-n-click game about being inside snowglobes
 
 IonicCheese's Submission to the 2026 Luanti Game Jam.
 
