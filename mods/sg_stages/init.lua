@@ -130,13 +130,9 @@ core.register_on_joinplayer(function(p)
     --
     p:set_inventory_formspec(table.concat{
         "size[12,5]",
-        "label[0.5,0.5;Hello! Welcome to a small and pretty rushed game!]",
-        "label[0.5,1;This release is my submission to the 2026 Luanti Game Jam.]",
-        "label[0.5,1.5;(uhh if something malfunctions please tell me about it :D)]",
-        "label[0.5,2;oh also the game doesn't have sounds at the moment]",
-        "label[0.5,3.5;TUTORIAL: You will see arrows/icons which will turn yellow when you look at them.\npress aux1 or left click/punch them to interact with them!]",
-        "label[0.5,4.5;WARNING: Your progress is NOT saved at the moment"
-
+        "label[0.5,0.5;Hello! Welcome to a very small puzzle game!]",
+        "label[0.5,1;NOTE (and TODO): Your progress is NOT saved]",
+        "label[0.5,3.5;TUTORIAL: You will see arrows/icons which will turn yellow when you look at them.\npress aux1 or left click/punch them to interact with them!]"
     })
 
     p:hud_set_hotbar_image("white.png^[multiply:#1c1c1c^[opacity:75")
