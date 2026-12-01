@@ -1,6 +1,6 @@
 local v3, vz = vector.new, vector.zero
 local pi     = math.pi
-local init, state = stage.initialized, stage.state
+local init, state = stage.entities, stage.state
 local gettime  = core.get_us_time
 
 

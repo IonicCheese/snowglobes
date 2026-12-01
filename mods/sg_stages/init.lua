@@ -2,17 +2,20 @@ local v3, vz = vector.new, vector.zero
 local pi     = math.pi
 
 stage = {
-    initialized = {},
+    entities = {},
     state = {
-        lantern = ""
+        lantern     = "",
+        initialized = false,
     }
 }
 
-local modpath = core.get_modpath("sg_stages")
 
+local modpath = core.get_modpath("sg_stages")
 dofile(modpath .. "/paths.lua")
 
-local init = stage.initialized
+local init = stage.entities
+
+
 
 function stage.spawn_entity(pos, rot, name)
     local e = core.add_entity(pos, name)
@@ -95,6 +98,22 @@ local function credit_text(pos, rot, id)
     end)
 end
 
+local function snow_emitter(minp, maxp, amount)
+    core.add_particlespawner({
+        amount             = amount or 80,
+        time               = 0,
+        size               = 0.5,
+        collisiondetection = true,
+        collision_removal  = true,
+        texture            = "white.png",
+
+        pos = { min = minp, max = maxp },
+
+        vel = { min = v3(-0.5, -0.5, -0.5), max = v3( 0.5, -2,  0.5) },
+        exptime = { min = 3, max = 10 }
+    })
+end
+
 local function B(f, ...) -- bind
     local a = {...}
     local n = select('#', ...)
@@ -106,6 +125,9 @@ end
 -- NOTE: look in paths.lua for lantern handling
 
 core.register_on_joinplayer(function(p)
+    --
+    -- player setup
+    --
     p:set_inventory_formspec(table.concat{
         "size[12,5]",
         "label[0.5,0.5;Hello! Welcome to a small and pretty rushed game!]",
@@ -124,6 +146,21 @@ core.register_on_joinplayer(function(p)
     p:set_properties({
         zoom_fov = 45
     })
+
+    p:set_camera({
+        mode = "first"
+    })
+
+
+
+    --
+    -- stage setup
+    --
+    if stage.state.initialized then return end
+
+    snow_emitter(v3(  7, 5,  7), v3( -7, 5, -7))
+    snow_emitter(v3(-18, 5,  9), v3(-27, 5, -7))
+    snow_emitter(v3(-41, 7, -8), v3(-49, 7, -12), 40)
 
     core.after(0.2, function()
         core.place_schematic(v3(-53, -5, -20), modpath .. "/schematics/map.mts", nil, nil, true)
@@ -172,6 +209,7 @@ core.register_on_joinplayer(function(p)
         })
 
 
+
         --
         -- globe 2
         --
@@ -187,7 +225,7 @@ core.register_on_joinplayer(function(p)
 
         init.g2_gate = stage.spawn_entity(v3(-22, -4, 6), v3(0,pi/2,0), "sg_nodes:gate")
 
-        stage.initialized.g2_gate:set_bone_override("door", {
+        stage.entities.g2_gate:set_bone_override("door", {
             rotation = {
                 vec = v3(0, 0, pi),
                 absolute = true
@@ -196,7 +234,7 @@ core.register_on_joinplayer(function(p)
 
         init.g2_lock:get_luaentity().win = {6,3,7,4,8,2}
         init.g2_lock:get_luaentity().on_solve = function()
-            stage.initialized.g2_gate:set_bone_override("door", {
+            stage.entities.g2_gate:set_bone_override("door", {
                 rotation = {
                     vec = v3(pi/2, 0, pi),
                     interpolation = 1.5,
@@ -228,6 +266,7 @@ core.register_on_joinplayer(function(p)
 
             return self.is_locked
         end))
+
 
 
         --
@@ -266,6 +305,8 @@ core.register_on_joinplayer(function(p)
     end)
 
     core.after(0.2, squeak.refresh_ui)
+
+    stage.state.initialized = true
 end)
 
 core.register_globalstep(function() core.set_timeofday(0) end)

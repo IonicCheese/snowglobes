@@ -7,7 +7,6 @@ end
 local METAL    = C"#989898"
 local WHITE    = C"#ffffff"
 local SNOW     = C"#def4ff"
-local ICE      = C"#6dbdfb"
 local PINE     = C("#d8b683", "plank.png")
 local ROOF     = C("#503f2b", "plank.png")
 local FIRE     = { name = "fire_anim.png",
@@ -39,13 +38,13 @@ core.register_node("sg_nodes:snow", {
 core.register_node("sg_nodes:ice", {
     description = "Ice",
     drawtype    = "normal",
-    tiles       = {ICE.."^glass.png"},
+    tiles       = {"ice.png"},
 })
 
 core.register_node("sg_nodes:ice_translucent", {
     description = "Ice (translucent)",
     drawtype    = "nodebox",
-    tiles       = {ICE.."^glass.png"},
+    tiles       = {"ice.png"},
     paramtype   = "light",
     sunlight_propagates = true,
 
@@ -60,7 +59,7 @@ core.register_node("sg_nodes:ice_translucent", {
 core.register_node("sg_nodes:ice_translucent_glowing", {
     description  = "Ice (translucent)",
     drawtype     = "nodebox",
-    tiles        = {ICE.."^glass.png"},
+    tiles        = {"ice.png"},
     paramtype    = "light",
     light_source = 2,
 
@@ -271,16 +270,18 @@ local step             = math.pi / 5
 local mr--[[cheese]]   = math.random
 local last             = 0
 
+local digits = METAL.."^digits.png"
 core.register_entity("sg_nodes:lock", {
     initial_properties = {
         visual   = "mesh",
         mesh     = "combination_lock.glb",
-        textures = {ICE, C"#050505", METAL, SNOW, METAL,
-                                            SNOW, METAL,
-                                            SNOW, METAL,
-                                            SNOW, METAL,
-                                            SNOW, METAL,
-                                            SNOW, METAL},
+        textures = {METAL.."^lock_arrow.png",
+                    C"#050505", METAL, digits, METAL,
+                                       digits, METAL,
+                                       digits, METAL,
+                                       digits, METAL,
+                                       digits, METAL,
+                                       digits, METAL},
 
         selectionbox = {},
         collisionbox = {}
@@ -384,19 +385,18 @@ core.register_entity("sg_nodes:lock", {
     end
 })
 
-local d = METAL.."^digits.png"
 local function clamp(v,a,b)return math.min(math.max(v, a),b)end
 core.register_entity("sg_nodes:radio", {
     initial_properties = {
         visual   = "mesh",
         mesh     = "radio.glb",
-        textures = {ICE, METAL, METAL.."^radio_speaker.png", C"#353535", C"#353535",
-                                            d, METAL,
-                                            d, METAL,
-                                            d, METAL,
-                                            d, METAL,
-                                            d, METAL,
-                                            d, METAL},
+        textures = {C"#fe2005", METAL, METAL.."^radio_speaker.png",
+                    C"#353535", C"#353535", digits, METAL,
+                                            digits, METAL,
+                                            digits, METAL,
+                                            digits, METAL,
+                                            digits, METAL,
+                                            digits, METAL},
 
         selectionbox = {},
         collisionbox = {}
